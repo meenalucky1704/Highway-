@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highway चौपाटी | Eco-Friendly Dining</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <style>
+        :root {
+            --primary: #FF0000;
+            --bg-dark: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --text-light: #ffffff;
+            --text-gray: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com');
+            background-size: cover;
+            background-position: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-light);
+            color: var(--bg-dark);
+            transform: translateY(-5px);
+        }
+
+        /* RSS Dishes Section */
+        .section { padding: 8rem 10%; }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            text-transform: uppercase;
+        }
+        .section-title span { color: var(--primary); }
+
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dish-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .dish-card:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dish-info { padding: 1.5rem; }
+        .dish-info h3 { margin-bottom: 0.5rem; color: var(--primary); }
+        .dish-info p { color: var(--text-gray); font-size: 0.9rem; }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 var(--primary);
+        }
+
+        /* Contact Form */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-gray); }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #111;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 4rem 10% 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover { color: var(--primary); transform: translateY(-5px); }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .about-content { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0,0,0,0.95);
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .cta-group { flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">HIGHWAY <span>चौपाटी</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dishes">Latest Dishes</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Taste the Journey</h1>
+        <p>Eco-friendly dining experience at Purani Chungi, Jaipur. Fresh ingredients, organic spices, and a vibrant atmosphere.</p>
+        <div class="cta-group">
+            <a href="https://maps.app.goo.gl/dQnUa27QQApJYJJbA" target="_blank" class="btn btn-primary">Find Us on Maps</a>
+            <a href="#dishes" class="btn btn-outline">View Dishes</a>
+        </div>
+    </section>
+
+    <section class="section" id="dishes">
+        <h2 class="section-title">Latest <span>Dishes</span></h2>
+        <div class="dishes-grid" id="rssContent">
+            <!-- Dishes will be loaded here -->
+            <p style="text-align: center; grid-column: 1/-1;">Loading fresh flavors...</p>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="about-content">
+            <div class="about-img">
+                <img src="https://images.unsplash.com" alt="Restaurant Interior">
+            </div>
+            <div class="about-info">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Eco-Friendly <span>Vibes</span></h2>
+                <p>Located on the Agra Road in Jaipur, Highway चौपाटी (Highway Chopati) is more than just a restaurant—it's a sustainable culinary destination. We pride ourselves on using organically grown vegetables and freshly ground spices to ensure every bite is healthy and aromatic.</p>
+                <br>
+                <p>Whether you're looking for a quick bite or a family gathering, our contemporary, trendy atmosphere with live music and outdoor seating provides the perfect backdrop.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        <div class="contact-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="5" placeholder="How can we help?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.facebook.com/highwaychowpatty/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/highwaychowpatty/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://maps.app.goo.gl/dQnUa27QQApJYJJbA" target="_blank"><i class="fas fa-map-marker-alt"></i></a>
+        </div>
+        <p>&copy; 2026 Highway चौपाटी. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Fetch RSS Data (using a mock/placeholder strategy as direct YouTube RSS requires specific channel IDs)
+        // Since a specific RSS URL wasn't provided, this handles the rss2json parsing logic requested
+        async function fetchDishes() {
+            const rssUrl = 'https://www.youtube.com'; // Example ID
+            const apiEndpoint = `https://api.rss2json.com{encodeURIComponent(rssUrl)}`;
+            
+            const container = document.getElementById('rssContent');
+
+            try {
+                const response = await fetch(apiEndpoint);
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    container.innerHTML = '';
+                    // Take only the latest 3
+                    data.items.slice(0, 3).forEach(item => {
+                        // Parse Video ID from GUID (usually in format yt:video:ID)
+                        const videoId = item.guid.split(':').pop();
+                        
+                        const card = `
+                            <div class="dish-card">
+                                <div class="video-container">
+                                    <iframe src="https://www.youtube.com{videoId}" frameborder="0" allowfullscreen></iframe>
+                                </div>
+                                <div class="dish-info">
+                                    <h3>${item.title}</h3>
+                                    <p>${item.description.substring(0, 100)}...</p>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += card;
+                    });
+                }
+            } catch (error) {
+                // Fallback Content if RSS fails or ID is invalid
+                container.innerHTML = `
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com" style="width:100%" alt="Biryani">
+                        <div class="dish-info"><h3>Special Biryani</h3><p>Fragrant rice with organic spices.</p></div>
+                    </div>
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com" style="width:100%" alt="Paneer">
+                        <div class="dish-info"><h3>Paneer Butter Masala</h3><p>Rich, creamy, and eco-friendly.</p></div>
+                    </div>
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com" style="width:100%" alt="Paratha">
+                        <div class="dish-info"><h3>Stuffed Parathas</h3><p>A taste of tradition from our garden.</p></div>
+                    </div>
+                `;
+            }
+        }
+
+        // Form Submit Handler
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Message received! We will get back to you shortly.');
+            e.target.reset();
+        });
+
+        // Initialize
+        window.onload = fetchDishes;
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
